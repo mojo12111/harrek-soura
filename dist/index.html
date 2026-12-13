@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar-MA" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حرّك الصورة</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="brand" aria-hidden="true"><span class="crop-mark"><i></i><i></i><i></i><i></i></span></span>
+      <span class="name">حرّك الصورة</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>حوّل صورتك لفيديو</h1>
+    <p class="intro">قرّب ولا بعّد الصورة بحركة سلسة فـ 7 ثواني.</p>
+    <div class="layout">
+      <section class="card settings" aria-label="إعدادات الفيديو">
+        <div>
+          <h2>الصورة</h2>
+          <input id="photo" type="file" accept="image/*" hidden>
+          <button class="upload" id="choose" type="button">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span class="upload-text" id="upload-text">اختار صورة</span>
+            <span class="filename" id="filename" dir="auto">أو جرّها لهنا</span>
+          </button>
+        </div>
+        <fieldset id="motion">
+          <legend>اتجاه الحركة</legend>
+          <div class="choices">
+            <div class="choice">
+              <input id="zoom-in" name="direction" type="radio" value="in" checked>
+              <label for="zoom-in">
+                <span class="choice-icon" dir="ltr" aria-hidden="true">↗</span>
+                <strong>قرّب</strong>
+                <small>من بعيد لقريب</small>
+              </label>
+            </div>
+            <div class="choice">
+              <input id="zoom-out" name="direction" type="radio" value="out">
+              <label for="zoom-out">
+                <span class="choice-icon" dir="ltr" aria-hidden="true">↙</span>
+                <strong>بعّد</strong>
+                <small>من قريب لبعيد</small>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+        <div class="export">
+          <button class="primary" id="export" type="button" disabled>حمّل الفيديو MP4</button>
+          <progress class="progress" id="progress" max="1" value="0" aria-label="تقدّم تجهيز الفيديو" hidden></progress>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </section>
+      <section class="card preview" aria-labelledby="preview-title">
+        <div class="preview-heading">
+          <h2 id="preview-title">المعاينة</h2>
+          <span dir="ltr">MP4 · 30 fps</span>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="preview" role="img" aria-label="معاينة الحركة. تقدر تحدّد التركيز بالنقر أو بالأسهم." aria-describedby="focus-info" tabindex="0" hidden></canvas>
+          <span class="focus-marker" id="focus-marker" aria-hidden="true" hidden></span>
+          <div class="empty" id="empty">
+            <span class="empty-mark" aria-hidden="true"><span class="crop-mark"><i></i><i></i><i></i><i></i></span></span>
+            <span>المعاينة غادي تبان هنا</span>
+          </div>
+        </div>
+        <div class="playback">
+          <button class="play" id="play" type="button" aria-label="شغّل المعاينة" disabled><span class="play-glyph" aria-hidden="true"></span></button>
+          <input class="seek" id="seek" type="range" min="0" max="7" value="0" step="0.01" aria-label="وقت المعاينة" disabled>
+          <span class="time" id="time">0:00 / 0:07</span>
+        </div>
+        <div class="focus-panel" id="focus-panel" hidden>
+          <p id="focus-info" role="status"></p>
+          <button class="focus-reset" id="focus-reset" type="button" hidden>رجّع التركيز التلقائي</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="./vendor/mp4-muxer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
