@@ -3,7 +3,8 @@
     const FPS = 30;
     const SECONDS = 7;
     const FRAME_COUNT = FPS * SECONDS;
-    const ZOOM = 1.30;
+    const MOTION_SECONDS = 6.5;
+    const ZOOM = 1.55;
     const MAX_SIDE = 1920;
     const MAX_PIXELS = 1920 * 1080;
 
@@ -149,7 +150,7 @@
     }
 
     const clamp = (value, max = 1) => Math.min(max, Math.max(0, value));
-    const previewPosition = () => Math.min(1, previewTime * FPS / (FRAME_COUNT - 1));
+    const motionPosition = (seconds) => Math.min(1, seconds / MOTION_SECONDS);
 
     function facePoint(face) {
       return { x: clamp((face.left + face.right) / 2), y: clamp((face.top + face.bottom) / 2) };
@@ -185,7 +186,7 @@
       if (focusMarker.hidden) return;
 
       const point = focusPoint();
-      const frame = frameTransform(photo, previewPosition(), direction, point);
+      const frame = frameTransform(photo, motionPosition(previewTime), direction, point);
       const photoRect = preview.getBoundingClientRect();
       const stageRect = stage.getBoundingClientRect();
       const x = (point.x * frame.width - frame.x) * photoRect.width / photo.width;
@@ -233,7 +234,7 @@
     function chooseFocus(event) {
       if (!photo || loading || exporting) return;
       const bounds = preview.getBoundingClientRect();
-      const frame = frameTransform(photo, previewPosition(), direction, focusPoint());
+      const frame = frameTransform(photo, motionPosition(previewTime), direction, focusPoint());
       const point = {
         x: clamp(((event.clientX - bounds.left) * photo.width / bounds.width + frame.x) / frame.width),
         y: clamp(((event.clientY - bounds.top) * photo.height / bounds.height + frame.y) / frame.height),
@@ -256,7 +257,7 @@
       seek.value = String(seconds);
       time.textContent = "0:" + String(Math.floor(seconds)).padStart(2, "0") + " / 0:07";
       if (photo) {
-        drawFrame(previewContext, photo, previewPosition(), direction, focusPoint());
+        drawFrame(previewContext, photo, motionPosition(previewTime), direction, focusPoint());
         updateFocusMarker();
       }
     }
@@ -339,7 +340,7 @@
         for (let index = 0; index < FRAME_COUNT; index++) {
           while (!encodeError && encoder.encodeQueueSize >= 6) await nextTurn();
           if (encodeError) throw encodeError;
-          drawFrame(context, still, index / (FRAME_COUNT - 1), mode, focus);
+          drawFrame(context, still, motionPosition(index / FPS), mode, focus);
           const timestamp = Math.round(index * 1_000_000 / FPS);
           const end = Math.round((index + 1) * 1_000_000 / FPS);
           const frame = new VideoFrame(render, { timestamp, duration: end - timestamp });
