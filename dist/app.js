@@ -39,7 +39,7 @@
 
     let photo;
     let sourceName;
-    let direction = "in";
+    let direction = motion.querySelector("input:checked").value;
     let loading = false;
     let exporting = false;
     let download;
@@ -162,8 +162,9 @@
     }
 
     function frameTransform(still, position, mode, target) {
-      const eased = position * position * (3 - 2 * position);
-      const amount = mode === "in" ? eased : 1 - eased;
+      const progress = mode === "in-out" ? 1 - Math.abs(2 * position - 1) : position;
+      const eased = progress * progress * (3 - 2 * progress);
+      const amount = mode === "out" ? 1 - eased : eased;
       const zoom = 1 + (ZOOM - 1) * amount;
       const maxX = still.width * (ZOOM - 1);
       const maxY = still.height * (ZOOM - 1);

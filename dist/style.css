@@ -123,6 +123,8 @@
     }
     .choice input:focus-visible + label { outline: 3px solid #c56546; outline-offset: 3px; }
     .choice input:disabled + label { cursor: default; opacity: .65; }
+    .choice-wide { grid-column: 1 / -1; }
+    .choice-wide label { min-height: 78px; }
     .choice-icon { width: max-content; font-size: 21px; line-height: 1; }
     .choice strong { font-size: 16px; }
     .choice small { font-size: 13px; color: var(--muted); }
